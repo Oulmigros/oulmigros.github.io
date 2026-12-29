@@ -49,7 +49,7 @@ fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(fun
     h+='<div class="m"><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
      +'<div class="t"><b>'+e(x.ref)+'</b>'+(x.nouveau?' <span class="n">🆕 جديد</span>':'')+(x.mesure?' · <span>'+e(x.mesure)+'</span>':'')
      +(x.prix?'<br><span class="p">'+e(x.prix)+' دج للحبة</span>':'')
-     +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" onclick="return vv(this.href)">▶️ شوف الفيديو</a>':'')
+     +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener">▶️ شوف الفيديو</a>':'')
      +'</div></div>';
   });
   document.getElementById("G").innerHTML=h;zh();
