@@ -17,12 +17,14 @@ h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#6
 .t{padding:8px 10px;font-size:14px;line-height:1.5}.t b{direction:ltr;unicode-bidi:isolate}
 .p{color:#0a7a3a;font-weight:600}
 .v{display:block;margin:8px 0 2px;padding:12px 8px;background:#e0245e;color:#fff;font-size:18px;font-weight:700;text-align:center;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.k{margin:4px 10px 12px;padding:14px 12px;background:#fff3c4;border:2px solid #f0a500;border-radius:12px;font-size:18px;font-weight:700;color:#7a4b00;text-align:center;line-height:1.5}
 .f{color:#888;font-size:12px;padding:0 12px 24px}
 #Z{display:none;position:fixed;inset:0;background:#000;z-index:9;align-items:center;justify-content:center}#Z.o{display:flex}
 #Z img{max-width:100%;max-height:100%;object-fit:contain}
 #Z span{position:absolute;top:8px;left:12px;color:#fff;font-size:15px;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:8px}
 </style></head><body>
 <h1>👕 قائمة الملابس المتوفرة بالجملة</h1>
+<div class="k">📸 دير كابتور على الموديلات اللي يعجبوك وابعثهم لي في الميسنجر</div>
 <div class="s" id="S">نحمّلو الموديلات…</div>
 <div class="g" id="G"></div>
 <div class="f" id="F"></div>
@@ -42,7 +44,7 @@ fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(fun
      +'</div></div>';
   });
   document.getElementById("G").innerHTML=h;
-  document.getElementById("S").textContent=L.length?(L.length+" موديل متوفر · ابعتلنا الريفيرونس في المسنجر باش تطلب"):"ما كاين حتى موديل دروك، عاود شوف من بعد.";
+  document.getElementById("S").textContent=L.length?(L.length+" موديل متوفر"):"ما كاين حتى موديل دروك، عاود شوف من بعد.";
   document.getElementById("F").textContent="الستوك يتحدّث وحدو · "+(d.maj||"");
 }).catch(function(){document.getElementById("S").textContent="ما قدرناش نحمّلو الموديلات، عاود حل الصفحة بعد شوية."});
 </script></body></html>
