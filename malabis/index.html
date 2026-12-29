@@ -24,7 +24,7 @@ h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#6
 #Z{display:none;position:fixed;inset:0;background:#000;z-index:9;align-items:center;justify-content:center}#Z.o{display:flex}
 #Z img{max-width:100%;max-height:100%;object-fit:contain}
 #Z span{position:absolute;bottom:20px;left:12px;right:12px;text-align:center;color:#222;background:#ffd400;font-size:20px;font-weight:800;padding:14px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-#V{display:none;position:fixed;inset:0;background:#000;z-index:10;flex-direction:column}#V.o{display:flex}#V iframe{flex:1;width:100%;border:0}#V .b{margin:10px;padding:16px;background:#ffd400;color:#222;font-size:20px;font-weight:800;text-align:center;border-radius:12px;border:0}#V a{color:#ccc;text-align:center;font-size:13px;padding:0 0 10px}
+#V{display:none;position:fixed;inset:0;background:#000;z-index:10;flex-direction:column}#V.o{display:flex}#V video{flex:1;width:100%;min-height:0;background:#000}#V .b{margin:10px;padding:16px;background:#ffd400;color:#222;font-size:20px;font-weight:800;text-align:center;border-radius:12px;border:0}#V a{color:#ccc;text-align:center;font-size:13px;padding:0 0 10px}
 #BB{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;background:rgba(255,255,255,.96);box-shadow:0 -2px 10px rgba(0,0,0,.15)}#M{display:block;text-align:center;background:#0084ff;color:#fff;font-weight:800;font-size:17px;padding:13px;border-radius:30px;text-decoration:none}#S2{display:block;width:100%;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:16px;padding:11px;border-radius:30px;border:0}body{padding-bottom:130px}#Z .sh{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:18px;padding:14px 26px;border-radius:40px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 </style></head><body>
 <h1>👕 قائمة الملابس المتوفرة بالجملة</h1>
@@ -34,14 +34,14 @@ h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#6
 <div class="f" id="F"></div>
 <div id="Z" onclick="this.className=''"><img alt=""><span>👆 اضغط على التصويرة باش ترجع للكتالوج</span><button class="sh" onclick="event.stopPropagation();pg(1)">↗️ بارطاجي هاد الموديل مع صاحبك</button></div>
 <div id="BB"><a id="M" href="https://m.me/147227658482033" onclick="return ms()">💬 ابعتلي الكابتور في الميسنجر</a><button id="S2" onclick="pg()">↗️ بارطاجي الكتالوج مع صاحبك</button></div>
-<div id="V"><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="b" onclick="fv()">⬅️ رجوع للكتالوج</button><a target="_blank" rel="noopener">افتح الفيديو في فيسبوك</a></div>
+<div id="V"><video controls playsinline preload="metadata"></video><button class="b" onclick="fv()">⬅️ رجوع للكتالوج</button></div>
 <script>function ms(){location.href="fb-messenger://user-thread/147227658482033";return false}
 var B="https://suivikazitour01.pythonanywhere.com/crm/";
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function st(q){try{(navigator.sendBeacon&&navigator.sendBeacon(B+"v/stat?"+q))||fetch(B+"v/stat?"+q,{method:"POST",keepalive:true,mode:"no-cors"})}catch(x){}}
 function z(i){var Z=document.getElementById("Z");Z.firstChild.src=i.src;Z.className="o";ZR=i.alt;st("ev=zoom&r="+encodeURIComponent(i.alt))}
 st("ev=open");var ZR="";function pg(m){var u=location.origin+location.pathname+(m&&ZR?"#"+ZR:""),t=m&&ZR?("شوف هاد الموديل "+ZR+" بالجملة"):"قائمة الملابس المتوفرة بالجملة";try{st("ev=share&r="+encodeURIComponent(m&&ZR?ZR:""))}catch(x){}if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});}else{location.href="https://wa.me/?text="+encodeURIComponent(t+" "+u)}}function zh(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var I=document.querySelectorAll(".m img");for(var i=0;i<I.length;i++){if(I[i].alt==h){z(I[i]);I[i].scrollIntoView();break}}}
-function vv(u){var V=document.getElementById("V"),m=String(u).match(/(\d{6,})/);var h=m?"https://www.facebook.com/watch/?v="+m[1]:u;V.firstChild.src="https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href="+encodeURIComponent(h);V.lastChild.href=u;V.className="o";try{st("ev=video&r="+encodeURIComponent(u))}catch(x){}return false}function fv(){var V=document.getElementById("V");V.className="";V.firstChild.src="about:blank"}
+function vv(a){var m=a.getAttribute("data-mp4");if(!m)return true;var V=document.getElementById("V"),E=V.firstChild;E.src=m;V.className="o";try{E.play()}catch(x){}try{st("ev=video&r="+encodeURIComponent(a.getAttribute("data-r")||""))}catch(x){}return false}function fv(){var V=document.getElementById("V"),E=V.firstChild;try{E.pause()}catch(x){}E.removeAttribute("src");E.load();V.className=""}
 function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
 fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var L=d.modeles||[],h="";
@@ -49,7 +49,7 @@ fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(fun
     h+='<div class="m"><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
      +'<div class="t"><b>'+e(x.ref)+'</b>'+(x.nouveau?' <span class="n">🆕 جديد</span>':'')+(x.mesure?' · <span>'+e(x.mesure)+'</span>':'')
      +(x.prix?'<br><span class="p">'+e(x.prix)+' دج للحبة</span>':'')
-     +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener">▶️ شوف الفيديو</a>':'')
+     +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener" data-r="'+e(x.ref)+'"'+(x.mp4&&/^https:\/\//.test(x.mp4)?' data-mp4="'+e(x.mp4)+'"':'')+' onclick="return vv(this)">▶️ شوف الفيديو</a>':'')
      +'</div></div>';
   });
   document.getElementById("G").innerHTML=h;zh();
