@@ -18,7 +18,7 @@ h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#6
 .p{color:#0a7a3a;font-weight:600}
 .v{display:block;margin:8px 0 2px;padding:12px 8px;background:#e0245e;color:#fff;font-size:18px;font-weight:700;text-align:center;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .k{margin:4px 10px 12px;padding:14px 12px;background:#fff3c4;border:2px solid #f0a500;border-radius:12px;font-size:18px;font-weight:700;color:#7a4b00;text-align:center;line-height:1.5}
-.q{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 8px;border-radius:8px;pointer-events:none}
+.q{position:absolute;top:6px;right:6px;background:#ffd400;color:#222;font-size:11px;font-weight:700;padding:3px 7px;border-radius:7px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .n{background:#0a7a3a;color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:8px}
 .f{color:#888;font-size:12px;padding:0 12px 24px}
 #Z{display:none;position:fixed;inset:0;background:#000;z-index:9;align-items:center;justify-content:center}#Z.o{display:flex}
@@ -51,7 +51,7 @@ function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
 fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var L=d.modeles||[],h="";
   L.forEach(function(x){
-    h+='<div class="m"><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
+    h+='<div class="m"><span class="q">🔍 اضغط لتكبير الصورة</span><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
      +'<div class="t"><b>'+e(x.ref)+'</b>'+(x.nouveau?' <span class="n">🆕 جديد</span>':'')+(x.mesure?' · <span>'+e(x.mesure)+'</span>':'')
      +(x.prix?'<br><span class="p">'+e(x.prix)+' دج للحبة</span>':'')
      +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener" data-r="'+e(x.ref)+'"'+(x.mp4&&/^https:\/\//.test(x.mp4)?' data-mp4="'+e(x.mp4)+'"':'')+' onclick="return vv(this)">▶️ شوف الفيديو</a>':'')
