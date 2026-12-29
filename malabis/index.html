@@ -63,7 +63,7 @@ function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
 fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var L=d.modeles||[],h="";
   L.forEach(function(x){
-    h+='<div class="m"><span class="q">🔍 تكبير</span><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
+    h+='<div class="m"><span class="q">🔍 تكبير الصورة</span><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
      +'<div class="t">'+(x.nouveau?'<span class="n">🆕 جديد</span> ':'')
      +(x.prix?'<span class="p">'+e(x.prix)+' دج للحبة</span>':'')
      +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener" data-r="'+e(x.ref)+'"'+(x.mp4&&/^https:\/\//.test(x.mp4)?' data-mp4="'+e(x.mp4)+'"':'')+' onclick="return vv(this)">▶️ شوف الفيديو</a>':'')
