@@ -48,7 +48,7 @@ body{margin:0;font-family:Cairo,system-ui,-apple-system,sans-serif;background:va
 .zb{position:absolute;top:12px;right:12px;z-index:3;background:var(--gold);color:#222;font-weight:800;font-size:16px;padding:10px 16px;border-radius:30px;border:0;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .zbar{position:absolute;bottom:14px;left:10px;right:10px;text-align:center;color:#fff;pointer-events:none}.zh{font-size:14px;font-weight:700;opacity:.9}.zn{display:inline-block;margin-top:6px;background:rgba(255,255,255,.18);font-size:16px;font-weight:800;padding:4px 14px;border-radius:20px;direction:ltr}
 #V{position:fixed}#V video{flex:1}
-#Z .sh small,#V .sh small,#S2 small{display:block;font-size:11.5px;font-weight:600;opacity:.92;margin-top:1px;line-height:1.2}#Z .sh,#V .sh{font-size:17px;line-height:1.15;padding:8px 26px}</style></head><body>
+#Z .sh small,#V .sh small,#S2 small{display:block;font-size:11.5px;font-weight:600;opacity:.92;margin-top:1px;line-height:1.2}#Z .sh,#V .sh{font-size:17px;line-height:1.15;padding:8px 26px}#UP{position:fixed;left:12px;bottom:140px;z-index:7;background:#e0306c;color:#fff;border:2px solid #fff;border-radius:30px;padding:9px 14px;font-weight:800;font-size:15px;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#UP.on{opacity:1;pointer-events:auto}</style></head><body>
 <div class="bn">🚚 التوصيل لـ 69 ولاية · 💵 الدفع عند الاستلام</div><div class="info"><a class="tl" href="tel:0771140595">📞 اضغط هنا للاتصال (محمد) <span dir="ltr">0771140595</span></a><div class="lw"><a class="tl" href="https://maps.app.goo.gl/be6cwNBRAaGXoWbk9" target="_blank" rel="noopener">📍 المحل في الرويبة · اضغط هنا للـ GPS 🧭</a><button class="lsh" onclick="pl()">↗️ بارطاجي<br><small>GPS</small></button></div></div>
 <div class="k">📸 دير كابتور وابعثهولي في الميسنجر<br><span>👇 اضغط على الصورة لتكبيرها</span></div>
 <div class="s" id="S">نحمّلو الموديلات…</div>
@@ -58,7 +58,7 @@ body{margin:0;font-family:Cairo,system-ui,-apple-system,sans-serif;background:va
 <div id="BB"><a id="M" href="https://m.me/147227658482033" onclick="return ms()">💬 ابعتلي الكابتور في الميسنجر</a><button id="S2" onclick="pg()">↗️ بارطاجي<small>الكتالوج مع صحابك</small></button></div>
 <div id="V"><video controls playsinline preload="metadata"></video><button class="zb" onclick="fc()">⬅️ رجوع للكتالوج</button><button class="sh" style="bottom:96px" onclick="pvv()">↗️ بارطاجي<small>هاد الفيديو مع صحابك</small></button><div class="zbar"><div class="zh">👆 اسحب تشوف الفيديو الجاي</div><div class="zn" id="VN"></div></div><video id="PV" preload="auto" muted playsinline style="display:none"></video></div>
 <div id="SH" onclick="if(event.target===this)this.className=''"><div class="shb"><div class="sht">↗️ بارطاجي مع</div><a id="SHw" target="_blank" rel="noopener" class="shi" style="background:#25d366">🟢 واتساب</a><a id="SHm" class="shi" style="background:#0084ff">💬 ميسنجر</a><button class="shi" style="background:#555" onclick="shc()">📋 انسخ الرابط</button><button class="shx" onclick="document.getElementById('SH').className=''">✕ سكّر</button></div></div>
-<script>function ms(){try{st("ev=msgr&r="+encodeURIComponent(ZL||""))}catch(x){}location.href="fb-messenger://user-thread/147227658482033";return false}
+<button id="UP" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ لفوق</button><script>function ms(){try{st("ev=msgr&r="+encodeURIComponent(ZL||""))}catch(x){}location.href="fb-messenger://user-thread/147227658482033";return false}
 var B="https://suivikazitour01.pythonanywhere.com/crm/";
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function st(q){try{(navigator.sendBeacon&&navigator.sendBeacon(B+"v/stat?"+q))||fetch(B+"v/stat?"+q,{method:"POST",keepalive:true,mode:"no-cors"})}catch(x){}}
@@ -66,17 +66,26 @@ var IM=[],ZK=-1,SW=false,VL=[],VK=-1;function zs(k){var n=IM.length;if(!n)return
 st("ev=open");var ZR="";var SHU="",SHT="";function sh(t,u){SHT=t;SHU=u;if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}document.getElementById("SHw").href="https://wa.me/?text="+encodeURIComponent(t+" "+u);document.getElementById("SHm").href="fb-messenger://share/?link="+encodeURIComponent(u);document.getElementById("SH").className="o"}function shc(){try{navigator.clipboard.writeText(SHT+" "+SHU)}catch(x){}document.getElementById("SH").className="";alert("تنسخ الرابط ✅")}function pl(){var u="https://maps.app.goo.gl/be6cwNBRAaGXoWbk9",t="📍 محل محمد عولمي للملابس بالجملة · الرويبة";try{st("ev=share&r=")}catch(x){}sh(t,u)}var ZL="",ZT=0;(function(){try{var q=location.search||"";if(/[?&]s=p\b/.test(q))st("ev=part");if(/[?&]s=qr\b/.test(q))st("ev=qr");var k="kz_vu",d=new Date().toISOString().slice(0,10),o=localStorage.getItem(k);if(o&&o!=d)st("ev=ret");localStorage.setItem(k,d)}catch(x){}})();function zt(){if(ZR&&ZT){var s=Math.round((Date.now()-ZT)/1000);if(s>0)st("ev=temps&r="+encodeURIComponent(ZR)+"&n="+Math.min(s,600))}ZT=0}function pg(m){var u=(m&&ZR)?(location.origin+"/malabis/m/"+encodeURIComponent(ZR)+"/"):(location.origin+location.pathname+"?s=p"),t=m&&ZR?("شوف هاد الموديل "+ZR+" بالجملة"):"قائمة الملابس المتوفرة بالجملة";try{st("ev=share&r="+encodeURIComponent(m&&ZR?ZR:""))}catch(x){}sh(t,u)}function pvv(){var a=VL[VK];if(!a)return;var r=a.getAttribute("data-r")||"";try{st("ev=share&r="+encodeURIComponent(r))}catch(x){}sh("▶️ شوف الفيديو تاع "+r+" بالجملة",location.origin+"/malabis/m/"+encodeURIComponent(r)+"/v/")}function zh(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;if(h.indexOf("v-")==0){var a=document.querySelector('a.v[data-r="'+h.slice(2)+'"]');if(a){a.scrollIntoView();if(a.getAttribute("data-mp4"))vv(a);else location.href=a.href}return}var I=document.querySelectorAll(".m img");for(var i=0;i<I.length;i++){if(I[i].alt==h){z(I[i]);I[i].scrollIntoView();break}}}
 function vs(k){var n=VL.length;if(!n)return;k=(k+n)%n;VK=k;var a=VL[k],V=document.getElementById("V"),E=V.querySelector("video");E.src=a.getAttribute("data-mp4");try{E.play()}catch(x){}document.getElementById("VN").textContent=(k+1)+" / "+n;try{st("ev=video&r="+encodeURIComponent(a.getAttribute("data-r")||""))}catch(x){}var nx=VL[(k+1)%n];if(nx&&n>1){var P=document.getElementById("PV");P.src=nx.getAttribute("data-mp4");try{P.load()}catch(x){}}}function vv(a){var m=a.getAttribute("data-mp4");if(!m){try{st("ev=video&r="+encodeURIComponent(a.getAttribute("data-r")||""))}catch(x){}return true}VL=[].slice.call(document.querySelectorAll("a.v[data-mp4]"));document.getElementById("V").className="o";vs(VL.indexOf(a));try{history.pushState({ov:"v"},"")}catch(x){}return false}function fv(){var V=document.getElementById("V"),E=V.querySelector("video");try{E.pause()}catch(x){}E.removeAttribute("src");E.load();V.className=""}function fc(){if(history.state&&history.state.ov)history.back();else fv()}
 function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
-fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+var SG="",ZH=0;
+function src(x){return x.h?'i/'+encodeURIComponent(x.ref)+'.jpg?'+x.h:B+'v/img/'+encodeURIComponent(x.ref)+'.jpg?w=480'}
+function rend(d,loc){
   var L=d.modeles||[],h="";
+  if(!loc){var H={};(window.LOC||[]).forEach(function(x){if(x.h)H[x.ref]=x.h});L.forEach(function(x){if(H[x.ref])x.h=H[x.ref]})}else window.LOC=L;
+  var sg=JSON.stringify(L.map(function(x){return [x.ref,x.prix,x.nouveau,x.video,x.mp4,x.h]}));
+  if(sg==SG)return;SG=sg;
   L.forEach(function(x){
-    h+='<div class="m'+(x.nouveau?' nw':'')+'">'+(x.nouveau?'<span class="nr">جديد</span>':'')+(x.video&&ok(x.video)?'<span class="vb">▶ فيه فيديو</span>':'')+'<span class="q">🔍 اضغط لتكبير الصورة</span><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg?w=480" decoding="async" alt="'+e(x.ref)+'">'
+    h+='<div class="m'+(x.nouveau?' nw':'')+'">'+(x.nouveau?'<span class="nr">جديد</span>':'')+(x.video&&ok(x.video)?'<span class="vb">▶ فيه فيديو</span>':'')+'<span class="q">🔍 اضغط لتكبير الصورة</span><img loading="lazy" onclick="z(this)" src="'+src(x)+'" decoding="async" alt="'+e(x.ref)+'">'
      +'<div class="t">'+(x.nouveau?'<span class="n">🆕 جديد</span> ':'')
      +(x.prix?'<span class="p">'+e(x.prix)+' دج للحبة</span>':'')
      +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener" data-r="'+e(x.ref)+'"'+(x.mp4&&/^https:\/\//.test(x.mp4)?' data-mp4="'+e(x.mp4)+'"':'')+' onclick="return vv(this)">▶️ شوف الفيديو تاع الموديل</a>':'')
      +'</div></div>';
   });
-  document.getElementById("G").innerHTML=h;zh();
+  var y=window.scrollY;document.getElementById("G").innerHTML=h;if(!ZH){ZH=1;zh()}else window.scrollTo(0,y);
   document.getElementById("S").textContent=L.length?(L.length+" موديل متوفر"):"ما كاين حتى موديل دروك، عاود شوف من بعد.";
   document.getElementById("F").textContent="الستوك يتحدّث وحدو · "+(d.maj||"");
-}).catch(function(){document.getElementById("S").textContent="ما قدرناش نحمّلو الموديلات، عاود حل الصفحة بعد شوية."});
+}
+var OKL=0,OKV=0;
+fetch("d.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){if(!OKV){rend(d,1);OKL=1}}).catch(function(){});
+fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){OKV=1;rend(d,0)}).catch(function(){if(!OKL)document.getElementById("S").textContent="ما قدرناش نحمّلو الموديلات، عاود حل الصفحة بعد شوية."});
+(function(){var t=document.getElementById("UP");addEventListener("scroll",function(){t.className=scrollY>1200?"on":""},{passive:true})})();
 </script></body></html>

@@ -1,5 +1,6 @@
 """صفحة صغيرة لكل موديل (malabis/m/MLB-N/) باش البارطاج يبيّن في الميسنجر تصويرة الموديل وسومتو،
 ومن بعد يحوّل للكتالوج (#MLB-N يتحل مكبّر). يتعاود كل نص ساعة (GitHub Actions) من v.json تاع البوت."""
+import hashlib
 import html
 import json
 import os
@@ -7,7 +8,9 @@ import shutil
 import urllib.request
 
 B = "https://suivikazitour01.pythonanywhere.com/crm/"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "malabis", "m")
+RAC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "malabis")
+OUT = os.path.join(RAC, "m")
+IMG = os.path.join(RAC, "i")
 
 
 def page(x, video=False):
@@ -50,6 +53,32 @@ def main():
             with open(os.path.join(dd, "v", "index.html"), "w", encoding="utf-8") as f:
                 f.write(page(x, video=True))
     print(len(L), "pages")
+    # نسخة محلية (GitHub) تاع الليستة + التصاور الصغار ← الكتالوج يبان طول بلا ما يستنى البوت
+    os.makedirs(IMG, exist_ok=True)
+    garder, D = set(), []
+    for x in L:
+        r = x["ref"]
+        f = os.path.join(IMG, r + ".jpg")
+        try:
+            with urllib.request.urlopen(B + "v/img/" + urllib.request.quote(r) + ".jpg?w=480", timeout=60) as rq:
+                b = rq.read()
+            if len(b) > 1000:
+                with open(f, "wb") as g:
+                    g.write(b)
+        except Exception as e:
+            print("img", r, e)
+        y = dict(x)
+        if os.path.isfile(f):
+            with open(f, "rb") as g:
+                y["h"] = hashlib.md5(g.read()).hexdigest()[:8]
+            garder.add(r + ".jpg")
+        D.append(y)
+    for n in os.listdir(IMG):
+        if n not in garder:
+            os.remove(os.path.join(IMG, n))
+    with open(os.path.join(RAC, "d.json"), "w", encoding="utf-8") as g:
+        json.dump({"maj": d.get("maj"), "modeles": D}, g, ensure_ascii=False, separators=(",", ":"))
+    print(len(garder), "images")
 
 
 if __name__ == "__main__":

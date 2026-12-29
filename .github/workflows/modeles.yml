@@ -16,5 +16,5 @@ jobs:
       - run: |
           git config user.name "KAZI"
           git config user.email "kazi@users.noreply.github.com"
-          git add -A malabis/m
+          git add -A malabis/m malabis/i malabis/d.json
           git diff --cached --quiet || (git commit -m "pages des modeles" && git push)
