@@ -24,6 +24,7 @@ h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#6
 #Z{display:none;position:fixed;inset:0;background:#000;z-index:9;align-items:center;justify-content:center}#Z.o{display:flex}
 #Z img{max-width:100%;max-height:100%;object-fit:contain}
 #Z span{position:absolute;bottom:20px;left:12px;right:12px;text-align:center;color:#222;background:#ffd400;font-size:20px;font-weight:800;padding:14px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#V{display:none;position:fixed;inset:0;background:#000;z-index:10;flex-direction:column}#V.o{display:flex}#V iframe{flex:1;width:100%;border:0}#V .b{margin:10px;padding:16px;background:#ffd400;color:#222;font-size:20px;font-weight:800;text-align:center;border-radius:12px;border:0}#V a{color:#ccc;text-align:center;font-size:13px;padding:0 0 10px}#M{position:fixed;bottom:18px;left:18px;z-index:8;display:flex;align-items:center;gap:8px;background:#0084ff;color:#fff;font-weight:800;font-size:16px;padding:12px 16px;border-radius:30px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 </style></head><body>
 <h1>👕 قائمة الملابس المتوفرة بالجملة</h1>
 <div class="k">📸 دير كابتور على الموديلات اللي يعجبوك وابعثهم لي في الميسنجر<br><span style="font-size:16px">👆 اضغط على الصورة لتكبيرها</span></div>
@@ -31,12 +32,14 @@ h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#6
 <div class="g" id="G"></div>
 <div class="f" id="F"></div>
 <div id="Z" onclick="this.className=''"><img alt=""><span>👆 اضغط على التصويرة باش ترجع للكتالوج</span></div>
+<div id="V"><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="b" onclick="fv()">⬅️ رجوع للكتالوج</button><a target="_blank" rel="noopener">افتح الفيديو في فيسبوك</a></div><a id="M" href="https://m.me/147227658482033" target="_blank" rel="noopener">💬 ابعتلي الكابتور في الميسنجر</a>
 <script>
 var B="https://suivikazitour01.pythonanywhere.com/crm/";
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function st(q){try{(navigator.sendBeacon&&navigator.sendBeacon(B+"v/stat?"+q))||fetch(B+"v/stat?"+q,{method:"POST",keepalive:true,mode:"no-cors"})}catch(x){}}
 function z(i){var Z=document.getElementById("Z");Z.firstChild.src=i.src;Z.className="o";st("ev=zoom&r="+encodeURIComponent(i.alt))}
 st("ev=open");
+function vv(u){var V=document.getElementById("V"),m=String(u).match(/(\d{6,})/);var h=m?"https://www.facebook.com/watch/?v="+m[1]:u;V.firstChild.src="https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href="+encodeURIComponent(h);V.lastChild.href=u;V.className="o";try{st("ev=video&r="+encodeURIComponent(u))}catch(x){}return false}function fv(){var V=document.getElementById("V");V.className="";V.firstChild.src="about:blank"}
 function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
 fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var L=d.modeles||[],h="";
@@ -44,7 +47,7 @@ fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(fun
     h+='<div class="m"><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
      +'<div class="t"><b>'+e(x.ref)+'</b>'+(x.nouveau?' <span class="n">🆕 جديد</span>':'')+(x.mesure?' · <span>'+e(x.mesure)+'</span>':'')
      +(x.prix?'<br><span class="p">'+e(x.prix)+' دج للحبة</span>':'')
-     +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener">▶️ شوف الفيديو</a>':'')
+     +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" onclick="return vv(this.href)">▶️ شوف الفيديو</a>':'')
      +'</div></div>';
   });
   document.getElementById("G").innerHTML=h;
