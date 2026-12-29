@@ -1,0 +1,20 @@
+name: pages des modeles
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    paths: ["tools/gen_modeles.py"]
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/gen_modeles.py
+      - run: |
+          git config user.name "KAZI"
+          git config user.email "kazi@users.noreply.github.com"
+          git add -A malabis/m
+          git diff --cached --quiet || (git commit -m "pages des modeles" && git push)
