@@ -10,19 +10,19 @@ B = "https://suivikazitour01.pythonanywhere.com/crm/"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "malabis", "m")
 
 
-def page(x):
+def page(x, video=False):
     r = html.escape(x["ref"])
     prix = f"{int(x['prix'])} دج للحبة" if x.get("prix") else "أسعار الجملة"
-    titre = f"{r} · {prix}"
+    titre = ("▶️ فيديو · " if video else "") + f"{r} · {prix}"
     img = f"{B}v/img/{r}.jpg?w=800"
-    cible = f"/malabis/?s=p#{r}"
+    cible = f"/malabis/?s=p#{'v-' if video else ''}{r}"
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titre}</title>
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="محمد عولمي · الملابس بالجملة · التوصيل لـ 69 ولاية · الدفع عند الاستلام">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://oulmigros.com/malabis/m/{r}/">
+<meta property="og:url" content="https://oulmigros.com/malabis/m/{r}/{'v/' if video else ''}">
 <meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="refresh" content="0;url={cible}">
@@ -45,6 +45,10 @@ def main():
         os.makedirs(dd, exist_ok=True)
         with open(os.path.join(dd, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(x))
+        if x.get("video"):
+            os.makedirs(os.path.join(dd, "v"), exist_ok=True)
+            with open(os.path.join(dd, "v", "index.html"), "w", encoding="utf-8") as f:
+                f.write(page(x, video=True))
     print(len(L), "pages")
 
 
