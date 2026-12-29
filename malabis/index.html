@@ -12,19 +12,20 @@
 body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f4f4f2;color:#222}
 h1{font-size:19px;margin:0;padding:14px 12px 4px}.s{padding:0 12px 10px;color:#666;font-size:14px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:0 10px 20px}
-.m{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.m{position:relative;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .m img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#eee;cursor:zoom-in}
 .t{padding:8px 10px;font-size:14px;line-height:1.5}.t b{direction:ltr;unicode-bidi:isolate}
 .p{color:#0a7a3a;font-weight:600}
 .v{display:block;margin:8px 0 2px;padding:12px 8px;background:#e0245e;color:#fff;font-size:18px;font-weight:700;text-align:center;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .k{margin:4px 10px 12px;padding:14px 12px;background:#fff3c4;border:2px solid #f0a500;border-radius:12px;font-size:18px;font-weight:700;color:#7a4b00;text-align:center;line-height:1.5}
+.q{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 8px;border-radius:8px;pointer-events:none}
 .f{color:#888;font-size:12px;padding:0 12px 24px}
 #Z{display:none;position:fixed;inset:0;background:#000;z-index:9;align-items:center;justify-content:center}#Z.o{display:flex}
 #Z img{max-width:100%;max-height:100%;object-fit:contain}
 #Z span{position:absolute;top:8px;left:12px;color:#fff;font-size:15px;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:8px}
 </style></head><body>
 <h1>👕 قائمة الملابس المتوفرة بالجملة</h1>
-<div class="k">📸 دير كابتور على الموديلات اللي يعجبوك وابعثهم لي في الميسنجر</div>
+<div class="k">📸 دير كابتور على الموديلات اللي يعجبوك وابعثهم لي في الميسنجر<br><span style="font-size:16px">👆 اضغط على التصويرة تكبر</span></div>
 <div class="s" id="S">نحمّلو الموديلات…</div>
 <div class="g" id="G"></div>
 <div class="f" id="F"></div>
@@ -37,7 +38,7 @@ function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
 fetch(B+"v.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   var L=d.modeles||[],h="";
   L.forEach(function(x){
-    h+='<div class="m"><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
+    h+='<div class="m"><span class="q">🔍 كبّر</span><img loading="lazy" onclick="z(this)" src="'+B+'v/img/'+encodeURIComponent(x.ref)+'.jpg" alt="'+e(x.ref)+'">'
      +'<div class="t"><b>'+e(x.ref)+'</b>'+(x.mesure?' · <span>'+e(x.mesure)+'</span>':'')
      +(x.prix?'<br><span class="p">'+e(x.prix)+' دج للحبة</span>':'')
      +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener">▶️ شوف الفيديو</a>':'')
