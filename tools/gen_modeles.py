@@ -88,7 +88,7 @@ RB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "baskat")
 def page_b(x, video=False):
     r = html.escape(x["id"])
     lab = html.escape(x.get("label") or x["id"])
-    prix = f"{int(x['prix'])} دج للزوج" if x.get("prix") else "أسعار الجملة"
+    prix = f"{int(x['prix'])} دج" if x.get("prix") else "أسعار الجملة"
     col = f" · الكرطون {int(x['colis'])} زوج" if x.get("colis") else ""
     titre = ("▶️ فيديو · " if video else "") + f"{lab} · {prix}{col}"
     img = f"{B}vb/img/{r}.jpg?w=800"

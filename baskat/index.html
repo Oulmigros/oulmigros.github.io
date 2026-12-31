@@ -96,7 +96,7 @@ function rend(d,loc){
     h+='<div class="m'+(x.nouveau?' nw':'')+'">'+'<div class="ph">'+(x.nouveau?'<span class="nr">جديد</span>':'')+(x.video&&ok(x.video)?'<span class="vb">▶ فيه فيديو</span>':'')+'<span class="q">🔍 اضغط لتكبير الصورة</span><img loading="lazy" onclick="z(this)" src="'+src(x)+'" decoding="async" alt="'+e(x.ref)+'"></div>'
      +'<div class="t">'+(x.nouveau?'<span class="n">🆕 جديد</span> ':'')
      +'<span class="rf">'+e(x.label||x.ref)+'</span>'+(x.taille?'<span class="ms">مقاسات '+e(x.taille)+'</span><br>':'')
-     +(x.prix?'<span class="p">'+e(x.prix)+' دج للزوج</span>':'')+(x.colis?' <span class="cl">📦 الكرطون فيه '+e(x.colis)+' زوج</span>':'')
+     +(x.prix?'<span class="p">'+e(x.prix)+' دج</span>':'')+(x.colis?' <span class="cl">📦 الكرطون فيه '+e(x.colis)+' زوج</span>':'')
      +(x.video&&ok(x.video)?'<a class="v" href="'+e(x.video)+'" target="_blank" rel="noopener" data-r="'+e(x.ref)+'"'+(x.mp4&&/^https:\/\//.test(x.mp4)?' data-mp4="'+e(x.mp4)+'"':'')+' onclick="return vv(this)">▶️ شوف الفيديو تاع الموديل</a>':'')
      +'</div></div>';
   });
