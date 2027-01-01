@@ -84,7 +84,7 @@ function vv(a){var m=a.getAttribute("data-mp4");if(!m){try{st("ev=video&r="+enco
 function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
 var SG="",ZH=0;
 function src(x){return x.h?'i/'+encodeURIComponent(x.ref)+'.jpg?'+x.h:B+'vb/img/'+encodeURIComponent(x.ref)+'.jpg?w=480'}
-var FG="";try{FG=localStorage.getItem("kz_fg")||""}catch(x){}var DL=null;
+var FG="";try{FG=localStorage.getItem("kz_fg")||""}catch(x){}if(location.hash)FG="";/* 01/01: رابط موديل (بارطاج) ← الكل باش يتلقى حتى لو في الفلتر الآخر */var DL=null;
 function fil(g){FG=(FG==g?"":g);try{localStorage.setItem("kz_fg",FG)}catch(x){}SG="";if(DL)rend(DL[0],DL[1])}
 function fb(){document.getElementById("FH").className=FG=="h"?"on":"";document.getElementById("FF").className=FG=="fc"?"on":""}
 function rend(d,loc){
