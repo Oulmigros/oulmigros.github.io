@@ -128,8 +128,8 @@ def main_b():
             with open(os.path.join(dd, "v", "index.html"), "w", encoding="utf-8") as f:
                 f.write(page_b(x, video=True))
     os.makedirs(img, exist_ok=True)
-    # ⚡ 01/01 صبحي «ثقيل خفو»: تصاور صغار (320px، جودة 68) ← ~20Ko بدل ~55. VERS يتبدّل ← كامل يتعاودو
-    VERS = "v2-320-68"
+    # ⚡ 01/01 صبحي «ثقيل خفو» + «جودة الصور ناقصة»: WebP 480px جودة 72 ← أوضح من JPEG 320 وقريب نفس الوزن. VERS يتبدّل ← كامل يتعاودو
+    VERS = "v3-webp-480-72"
     fv = os.path.join(img, ".vers")
     if not os.path.isfile(fv) or open(fv).read().strip() != VERS:
         for n in os.listdir(img):
@@ -139,23 +139,24 @@ def main_b():
     garder, D = {".vers"}, []
     for x in L:
         r = x["id"]
-        f = os.path.join(img, r + ".jpg")
+        f = os.path.join(img, r + ".webp")
         if not os.path.isfile(f):      # 👟 بزاف تصاور ← غير الجداد (التصويرة تاع نفس الـid ما تتبدلش)
             try:
-                with urllib.request.urlopen(B + "vb/img/" + urllib.request.quote(r) + ".jpg?w=480", timeout=60) as rq:
+                with urllib.request.urlopen(B + "vb/img/" + urllib.request.quote(r) + ".jpg?w=960", timeout=60) as rq:
                     b = rq.read()
                 if len(b) > 1000:
                     try:
                         import io
                         from PIL import Image
                         im = Image.open(io.BytesIO(b)).convert("RGB")
-                        if im.width > 320:
-                            im = im.resize((320, int(im.height * 320 / im.width)), Image.LANCZOS)
+                        if im.width > 480:
+                            im = im.resize((480, int(im.height * 480 / im.width)), Image.LANCZOS)
                         o = io.BytesIO()
-                        im.save(o, "JPEG", quality=68, optimize=True, progressive=True)
+                        im.save(o, "WEBP", quality=72, method=6)
                         b = o.getvalue()
                     except Exception as e:
                         print("pil", r, e)
+                        b = b""
                     with open(f, "wb") as g:
                         g.write(b)
             except Exception as e:
@@ -164,7 +165,7 @@ def main_b():
         if os.path.isfile(f):
             with open(f, "rb") as g:
                 y["h"] = hashlib.md5(g.read()).hexdigest()[:8]
-            garder.add(r + ".jpg")
+            garder.add(r + ".webp")
         D.append(y)
     for n in os.listdir(img):
         if n not in garder:
