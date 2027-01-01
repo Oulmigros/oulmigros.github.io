@@ -87,7 +87,7 @@ function vtap(ev){var d=ev.target.closest("#VS>div"),E=d&&d.querySelector("video
 function vset(k){if(k==VK)return;VK=k;var a=VL[k];document.getElementById("VN").textContent=(k+1)+" / "+VL.length;try{st("ev=video&r="+encodeURIComponent(a.getAttribute("data-r")||""))}catch(x){}vact(k)}
 function vs(k){var n=VL.length;if(!n)return;k=Math.max(0,Math.min(n-1,k));var S=document.getElementById("VS");S.scrollTop=k*S.clientHeight;vset(k)}
 function vv(a){var m=a.getAttribute("data-mp4");if(!m){try{st("ev=video&r="+encodeURIComponent(a.getAttribute("data-r")||""))}catch(x){}return true}VL=[].slice.call(document.querySelectorAll("a.v[data-mp4]"));document.getElementById("V").className="o";VK=-1;vb();vs(VL.indexOf(a));try{history.pushState({ov:"v"},"")}catch(x){}return false}function fv(){var V=document.getElementById("V");[].forEach.call(V.querySelectorAll("video"),function(E){try{E.pause()}catch(x){}E.removeAttribute("src");E.load()});document.getElementById("VS").innerHTML="";V.className=""}function fc(){if(history.state&&history.state.ov)history.back();else fv()}
-function ok(v){return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(v)}
+function ok(v){return /^https:\/\/((www\.|m\.)?facebook\.com|v\.oulmigros\.com)\//.test(v)}
 var SG="",ZH=0;
 function src(x){return x.h?'i/'+encodeURIComponent(x.ref)+'.webp?'+x.h:B+'v/img/'+encodeURIComponent(x.ref)+'.jpg?w=480'}
 function ier(g){if(g.dataset.f)return;g.dataset.f=1;g.src=B+'v/img/'+encodeURIComponent(g.alt)+'.jpg?w=480'}
