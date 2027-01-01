@@ -55,23 +55,40 @@ def main():
     print(len(L), "pages")
     # نسخة محلية (GitHub) تاع الليستة + التصاور الصغار ← الكتالوج يبان طول بلا ما يستنى البوت
     os.makedirs(IMG, exist_ok=True)
+    # 01/01 صبحي «أي تطوير تديرو للأحذية ديرو حتى للملابس»: WebP 480 (أوضح وأخف)
     garder, D = set(), []
+    for n in os.listdir(IMG):
+        if n.endswith(".jpg"):
+            os.remove(os.path.join(IMG, n))
     for x in L:
         r = x["ref"]
-        f = os.path.join(IMG, r + ".jpg")
+        f = os.path.join(IMG, r + ".webp")
         try:
-            with urllib.request.urlopen(B + "v/img/" + urllib.request.quote(r) + ".jpg?w=480", timeout=60) as rq:
+            with urllib.request.urlopen(B + "v/img/" + urllib.request.quote(r) + ".jpg?w=960", timeout=60) as rq:
                 b = rq.read()
             if len(b) > 1000:
-                with open(f, "wb") as g:
-                    g.write(b)
+                try:
+                    import io
+                    from PIL import Image
+                    im = Image.open(io.BytesIO(b)).convert("RGB")
+                    if im.width > 480:
+                        im = im.resize((480, int(im.height * 480 / im.width)), Image.LANCZOS)
+                    o = io.BytesIO()
+                    im.save(o, "WEBP", quality=72, method=6)
+                    b = o.getvalue()
+                except Exception as e:
+                    print("pil", r, e)
+                    b = b""
+                if b:
+                    with open(f, "wb") as g:
+                        g.write(b)
         except Exception as e:
             print("img", r, e)
         y = dict(x)
         if os.path.isfile(f):
             with open(f, "rb") as g:
                 y["h"] = hashlib.md5(g.read()).hexdigest()[:8]
-            garder.add(r + ".jpg")
+            garder.add(r + ".webp")
         D.append(y)
     for n in os.listdir(IMG):
         if n not in garder:
