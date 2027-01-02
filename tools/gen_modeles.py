@@ -34,6 +34,21 @@ def page(x, video=False):
 """
 
 
+def lqip(f):
+    """🌫️ 02/01: تصويرة صغيرة بزاف (10px) في d.json ← تبان مضبّبة فالحين حتى تتحمّل الكبيرة."""
+    try:
+        import base64, io
+        from PIL import Image
+        im = Image.open(f).convert("RGB")
+        im = im.resize((10, max(1, round(im.height * 10 / im.width))), Image.BILINEAR)
+        o = io.BytesIO()
+        im.save(o, "WEBP", quality=30)
+        return "data:image/webp;base64," + base64.b64encode(o.getvalue()).decode()
+    except Exception as e:
+        print("lqip", f, e)
+        return ""
+
+
 def main():
     with urllib.request.urlopen(B + "v.json", timeout=60) as rq:
         d = json.loads(rq.read().decode())
@@ -88,6 +103,7 @@ def main():
         if os.path.isfile(f):
             with open(f, "rb") as g:
                 y["h"] = hashlib.md5(g.read()).hexdigest()[:8]
+            y["b"] = lqip(f)
             garder.add(r + ".webp")
         D.append(y)
     for n in os.listdir(IMG):
@@ -182,6 +198,7 @@ def main_b():
         if os.path.isfile(f):
             with open(f, "rb") as g:
                 y["h"] = hashlib.md5(g.read()).hexdigest()[:8]
+            y["b"] = lqip(f)
             garder.add(r + ".webp")
         D.append(y)
     for n in os.listdir(img):
