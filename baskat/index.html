@@ -133,7 +133,7 @@ fetch(B+"vb.json",{cache:"no-store"}).then(function(r){return r.json()}).then(fu
 try{if("serviceWorker" in navigator&&location.protocol=="https:")addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(x){}
 
 var DP=null,INSK="";function insvu(){try{return navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||/[?&]a=1(&|$)/.test(location.search)||localStorage.getItem("kz_inst")}catch(x){return false}}
-function insmo(k){if(insvu()||!k)return;INSK=k;var I=document.getElementById("INS"),B=document.getElementById("BB");I.className="on "+k;I.style.bottom=((B&&B.offsetHeight)||0)+10+"px"}
+/* 02/01 صبحي «تبانلو خطرة في اليوم برك» */function insmo(k){if(insvu()||!k)return;var dj=new Date().toISOString().slice(0,10);try{if(localStorage.getItem("kz_insd")==dj)return;localStorage.setItem("kz_insd",dj)}catch(x){}INSK=k;var I=document.getElementById("INS"),B=document.getElementById("BB");I.className="on "+k;I.style.bottom=((B&&B.offsetHeight)||0)+10+"px"}
 function insx(){document.getElementById("INS").className="";try{st("ev=instx")}catch(x){}}
 function insgo(){if(!DP)return;DP.prompt();DP.userChoice.then(function(r){if(r&&r.outcome=="accepted")document.getElementById("INS").className="";DP=null}).catch(function(){})}
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();DP=e;setTimeout(function(){insmo("an")},2500)});
