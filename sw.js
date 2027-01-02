@@ -56,3 +56,19 @@ self.addEventListener("fetch", function (e) {
     if (/\/(vb|v)\/img\//.test(u.pathname)) return e.respondWith(swr(q, IMG));
   }
 });
+/* 🔔 02/01: الإشعارات (Web Push) ← البوت يبعت غير كي صبحي يضغط «✅ ابعث» */
+self.addEventListener("push", function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {} } catch (x) { d = { body: e.data && e.data.text() } }
+  var o = { body: d.body || "", icon: d.icon || "/icon-192.png", badge: d.badge || "/icon-192.png", tag: d.tag || "kz", renotify: true, data: { url: d.url || "/" } };
+  if (d.image) o.image = d.image;
+  e.waitUntil(self.registration.showNotification(d.title || "عولمي للجملة", o));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var u = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (L) {
+    for (var i = 0; i < L.length; i++) { if ("navigate" in L[i]) { return L[i].navigate(u).then(function (c) { return c && c.focus() }) } }
+    return self.clients.openWindow(u);
+  }));
+});
